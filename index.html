@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10091d">
+<title>WIN BOT 🚀</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10091d;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;padding:22px 16px;
+}
+main{max-width:480px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:900;color:#bd72ff}
+.pill{border:1px solid #397d78;color:#6de1d1;
+ padding:10px 15px;border-radius:30px;font-size:13px}
+.eyebrow{color:#a99cba;letter-spacing:3px;font-size:12px}
+.panel{
+ margin-top:25px;background:linear-gradient(145deg,#211436,#130c24);
+ border:1px solid #30203f;border-radius:28px;
+ padding:25px 20px;text-align:center;
+}
+.signal{
+ min-height:340px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ border-radius:25px;background:#160e29;
+}
+.plane{font-size:48px;margin-bottom:18px}
+.multiplier{font-size:clamp(58px,17vw,88px);
+ font-weight:900;margin-top:12px;color:white}
+.sub{font-size:12px;color:#c5b4dd;letter-spacing:3px}
+.time{
+ margin-top:18px;background:#160e29;
+ border:1px solid #30203f;border-radius:23px;
+ padding:28px 15px;text-align:center;
+}
+.time strong{display:block;font-size:34px;margin-top:12px}
+button{
+ width:100%;border:0;border-radius:18px;
+ padding:22px 10px;margin-top:22px;
+ background:linear-gradient(90deg,#7735e8,#903cff);
+ color:white;font-size:18px;font-weight:900;
+ letter-spacing:1px;
+}
+button:disabled{opacity:.65}
+.note{font-size:11px;color:#b8a8d2;line-height:1.6;margin-top:18px}
+.history{margin-top:22px;padding:22px 20px;
+ background:#190f2b;border-radius:18px}
+.history h3{font-size:17px}
+.item{display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #30203f;font-size:14px}
+.item b{color:#d4b5ff}
+.empty{color:#9d8caf;font-size:13px}
+footer{text-align:center;color:#85749e;font-size:11px;margin:25px}
+.home{width:auto;padding:12px 18px;margin:0;
+ font-size:13px;background:#211632}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <div class="brand">WIN BOT 🚀</div>
+  <div class="eyebrow">SIGNAL ROOM</div>
+ </div>
+ <div class="pill">1win</div>
+</header>
+
+<section class="panel">
+ <div class="signal">
+  <div class="plane">🚀</div>
+  <div class="sub">SIMULATION</div>
+  <div class="multiplier" id="result">--.--X</div>
+ </div>
+
+ <div class="time">
+  <div class="eyebrow">HEURE DE MISE</div>
+  <strong id="time">--:-- - --:--</strong>
+ </div>
+
+ <button id="go" onclick="generate()">
+ DEMANDER LE SIGNAL
+ </button>
+
+ <div class="note" id="status">
+ Appuie sur le bouton pour lancer une simulation.
+ </div>
+</section>
+
+<section class="history">
+ <h3>📊 Historique</h3>
+ <div id="list" class="empty">Aucune simulation pour le moment.</div>
+</section>
+
+<div class="note">
+ WIN BOT est un simulateur indépendant.
+ Les multiplicateurs sont générés aléatoirement
+ et ne prédisent pas les résultats réels d'Aviator.
+</div>
+<footer>WIN BOT ©️ 2026</footer>
+</main>
+
+<script>
+let history=[];
+
+function getTime(date){
+ return String(date.getHours()).padStart(2,"0")+":"+
+ String(date.getMinutes()).padStart(2,"0");
+}
+
+function randomMultiplier(){
+ const r=Math.random();
+ let min,max;
+
+ if(r<0.35){min=1.00;max=1.49}
+ else if(r<0.60){min=1.50;max=1.99}
+ else if(r<0.85){min=2.00;max=3.00}
+ else if(r<0.95){min=3.01;max=5.00}
+ else{min=5.01;max=10.00}
+
+ return (min+Math.random()*(max-min)).toFixed(2);
+}
+
+function generate(){
+ const button=document.getElementById("go");
+ const result=document.getElementById("result");
+ const status=document.getElementById("status");
+
+ const start=new Date();
+ const end=new Date(start.getTime()+60000);
+
+ document.getElementById("time").textContent=
+ getTime(start)+" - "+getTime(end);
+
+ button.disabled=true;
+ result.textContent="...";
+ status.textContent="Simulation en cours...";
+
+ setTimeout(()=>{
+  const value=randomMultiplier();
+
+  result.textContent=value+"X";
+  status.textContent="Simulation terminée.";
+
+  history.unshift({
+   value:value+"X",
+   time:getTime(start)
+  });
+
+  history=history.slice(0,10);
+
+  document.getElementById("list").innerHTML=
+   history.map((item,i)=>
+   `<div class="item">
+   <span>${item.time}</span>
+   <b>${item.value}</b>
+   </div>`).join("");
+
+  button.disabled=false;
+ },1000);
+}
+</script>
+</body>
+</html>
