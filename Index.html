@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#160d29">
+<title>WIN BOT — Aviator</title>
+<style>
+:root{color-scheme:dark;--bg:#10091d;--panel:#1c1230;--line:#34234f;--purple:#8038f4;--muted:#b8a8d2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 28%,#32165a 0,#160d29 42%,#0d0716 100%);font-family:Arial,sans-serif;color:#fff;display:flex;justify-content:center;padding:22px 14px}
+main{width:min(100%,520px)}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 24px}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:#b88aff}
+.pill{border:1px solid #397d78;color:#6de1d1;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}
+.eyebrow{color:var(--muted);letter-spacing:3px;font-size:11px;font-weight:800;text-align:center}
+.panel{background:linear-gradient(145deg,#211436,#160e27);border:1px solid var(--line);border-radius:25px;padding:28px 20px;box-shadow:0 18px 55px #0005}
+.signal{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.signal:before{content:"";position:absolute;width:250px;height:180px;border-radius:50%;background:#762be8;filter:blur(90px);opacity:.16;bottom:-100px}
+.plane{font-size:54px;margin:12px 0 4px}
+.multiplier{font-size:clamp(58px,17vw,88px);font-weight:950;letter-spacing:-4px;margin:8px 0;position:relative}
+.sub{font-size:12px;color:#c5b4dd;letter-spacing:2px;text-align:center}
+.time{margin-top:18px;text-align:center;padding:24px 15px}
+.time strong{display:block;font-size:31px;margin-top:9px}
+button{width:100%;border:0;border-radius:18px;background:linear-gradient(100deg,#7130e9,#9b48ff);color:white;font-weight:900;font-size:17px;padding:21px 14px;margin:20px 0 12px}
+button:disabled{opacity:.65}
+.note{font-size:11px;color:#b8a8d2;line-height:1.55;text-align:center;margin:8px 12px 20px}
+.history{margin-top:22px;padding:22px 20px}
+.history h2{font-size:14px;letter-spacing:1.5px;margin:0 0 14px}
+.item{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #34234f;font-size:14px}
+.item b{color:#d4b5ff}.empty{color:#9d8caf;font-size:13px}
+footer{text-align:center;color:#85749e;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">WIN <span>BOT</span> 🚀</div>
+<div class="pill">AVIATOR</div>
+</header>
+<div class="eyebrow">SIGNAL ROOM</div>
+<section class="panel signal">
+<div class="plane">✈️</div>
+<div class="sub">SIGNAL SIMULÉ</div>
+<div class="multiplier" id="multiplier">—.——X</div>
+<div class="sub" id="status">APPUIE POUR GÉNÉRER UN EXEMPLE</div>
+</section>
+<section class="panel time">
+<div class="eyebrow">HEURE DU SIGNAL</div>
+<strong id="signalTime">--:--</strong>
+</section>
+<button id="generate">DEMANDER LE SIGNAL</button>
+<p class="note">Les coefficients affichés sont générés aléatoirement à titre de démonstration. Ils ne prédisent pas les résultats réels d’Aviator et ne garantissent aucun gain.</p>
+<section class="panel history">
+<h2>HISTORIQUE DES 10 DERNIERS SIGNAUX</h2>
+<div id="history" class="empty">Aucun signal généré pour le moment.</div>
+</section>
+<footer>WIN BOT • Démonstration indépendante, non affiliée à Aviator.</footer>
+</main>
+<script>
+const btn=document.getElementById('generate');
+const mult=document.getElementById('multiplier');
+const time=document.getElementById('signalTime');
+const status=document.getElementById('status');
+const historyBox=document.getElementById('history');
+let history=[];
+function clock(d){return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+btn.addEventListener('click',()=>{
+btn.disabled=true;
+btn.textContent='GÉNÉRATION…';
+status.textContent='SIMULATION EN COURS';
+let ticks=0;
+const timer=setInterval(()=>{
+mult.textContent=(1+Math.random()*4).toFixed(2)+'X';
+ticks++;
+if(ticks>=9){
+clearInterval(timer);
+const value=(1.2+Math.random()*3.8).toFixed(2);
+const now=new Date();
+mult.textContent=value+'X';
+time.textContent=clock(now);
+status.textContent='EXEMPLE ALÉATOIRE — PAS UNE PRÉDICTION';
+history.unshift({value,at:clock(now)});
+history=history.slice(0,10);
+historyBox.className='';
+historyBox.innerHTML=history.map(x=>`<div class="item"><span>${x.at}</span><b>${x.value}X</b></div>`).join('');
+btn.disabled=false;
+btn.textContent='DEMANDER LE SIGNAL';
+}
+},110);
+});
+</script>
+</body>
+</html>
